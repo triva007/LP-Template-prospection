@@ -1,14 +1,11 @@
 import React from 'react';
-import { Hammer, Facebook, Instagram, Linkedin, ShieldCheck, MapPin, ChevronRight } from 'lucide-react';
-import { APP_NAME, SEO_CITIES_DATA, SEO_SERVICES_DATA } from '../constants';
-import { Link } from 'wouter';
+import { Hammer, Facebook, Instagram, Linkedin, ShieldCheck, MapPin } from 'lucide-react';
+import { APP_NAME, CITIES } from '../constants';
 
 const Footer: React.FC = () => {
   return (
     <footer className="bg-dark-900 text-white pt-20 pb-10 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           {/* Brand & Description */}
@@ -34,19 +31,15 @@ const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Zones d'intervention Rapides */}
+          {/* Zones d'intervention */}
           <div>
             <h4 className="font-bold text-lg mb-6 text-white flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-brand-500" />
-                Villes Principales
+                Zones d'intervention
             </h4>
-            <ul className="grid grid-cols-1 gap-2 text-sm text-gray-400">
-              {SEO_CITIES_DATA.slice(0, 5).map((city, idx) => (
-                  <li key={idx} className="hover:text-brand-400 transition-colors">
-                      <Link href={`/expert/renovation-toiture/${city.slug}`}>
-                        Couvreur {city.name}
-                      </Link>
-                  </li>
+            <ul className="grid grid-cols-2 gap-2 text-sm text-gray-400">
+              {CITIES.map((city, idx) => (
+                  <li key={idx} className="hover:text-brand-400 transition-colors cursor-default">• {city}</li>
               ))}
             </ul>
           </div>
@@ -55,13 +48,11 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="font-bold text-lg mb-6 text-white">Nos Expertises</h4>
             <ul className="space-y-3 text-sm text-gray-400">
-                {SEO_SERVICES_DATA.map((s, idx) => (
-                    <li key={idx} className="hover:text-white transition-colors">
-                        <Link href={`/expert/${s.slug}/versailles`}>
-                            {s.title}
-                        </Link>
-                    </li>
-                ))}
+              <li className="hover:text-white transition-colors cursor-pointer">Rénovation de toiture</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Isolation des combles</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Pose de velux</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Zinguerie & Gouttières</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Recherche de fuite</li>
             </ul>
           </div>
 
@@ -84,25 +75,6 @@ const Footer: React.FC = () => {
                 TVA : FR 12 345678900
             </p>
           </div>
-        </div>
-        
-        {/* SEO INTERNAL MESHING (MAILLAGE INTERNE) */}
-        <div className="border-t border-gray-800 pt-10 pb-6">
-            <h5 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-6">Nos zones d'intervention par métier</h5>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-2">
-                {SEO_CITIES_DATA.map((city) => (
-                    SEO_SERVICES_DATA.map((service) => (
-                        <Link 
-                            key={`${city.slug}-${service.slug}`} 
-                            href={`/expert/${service.slug}/${city.slug}`}
-                            className="text-[10px] text-gray-600 hover:text-brand-500 transition-colors flex items-center"
-                        >
-                            <ChevronRight className="w-3 h-3 mr-1 opacity-50" />
-                            {service.shortTitle} {city.name}
-                        </Link>
-                    ))
-                ))}
-            </div>
         </div>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">

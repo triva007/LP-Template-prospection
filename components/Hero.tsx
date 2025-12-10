@@ -2,14 +2,7 @@ import React, { useState } from 'react';
 import Button from './ui/Button';
 import { Star, MapPin, ChevronRight, Award, CheckCircle, Clock, Loader2, CheckCircle2 } from 'lucide-react';
 
-interface HeroProps {
-  customTitle?: string;
-  customSubtitle?: string;
-  customCity?: string;
-  isSEO?: boolean;
-}
-
-const Hero: React.FC<HeroProps> = ({ customTitle, customSubtitle, customCity, isSEO = false }) => {
+const Hero: React.FC = () => {
   const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   
   // Email hardcodé pour garantir l'envoi
@@ -72,24 +65,18 @@ const Hero: React.FC<HeroProps> = ({ customTitle, customSubtitle, customCity, is
                 <Star className="w-3.5 h-3.5 fill-current" />
               </span>
               <span className="w-1 h-1 rounded-full bg-gray-500"></span>
-              <span>{customCity ? `L'artisan de confiance à ${customCity}` : "L'artisan de confiance en Île-de-France"}</span>
+              <span>L'artisan de confiance en Île-de-France</span>
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-heading font-extrabold text-white leading-[1.1] mb-6 drop-shadow-lg">
-              {customTitle ? (
-                 <span dangerouslySetInnerHTML={{__html: customTitle}}></span>
-              ) : (
-                <>
-                  Votre Toiture, <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
-                    Notre Excellence.
-                  </span>
-                </>
-              )}
+              Votre Toiture, <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
+                Notre Excellence.
+              </span>
             </h1>
             
             <p className="mt-4 text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-lg">
-              {customSubtitle || "Spécialistes de la rénovation, zinguerie et isolation. Nous protégeons votre patrimoine avec des matériaux nobles et une garantie décennale."}
+              Spécialistes de la rénovation, zinguerie et isolation. Nous protégeons votre patrimoine avec des matériaux nobles et une garantie décennale.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -150,12 +137,12 @@ const Hero: React.FC<HeroProps> = ({ customTitle, customSubtitle, customCity, is
                     <div className="relative">
                         <div className="mb-6">
                             <span className="inline-block px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full mb-3">Réponse sous 24h</span>
-                            <h3 className="text-2xl font-heading font-bold text-slate-900 leading-tight">Estimez votre projet {customCity ? `à ${customCity}` : ""}</h3>
+                            <h3 className="text-2xl font-heading font-bold text-slate-900 leading-tight">Estimez votre projet</h3>
                             <p className="text-gray-500 text-sm mt-1">Gratuit et sans engagement.</p>
                         </div>
                         
                         <form onSubmit={handleMiniFormSubmit} className="space-y-4">
-                            <input type="hidden" name="_subject" value={`Nouvelle Estimation ${customCity ? `(${customCity})` : "(Toiture Prestige)"}`} />
+                            <input type="hidden" name="_subject" value="Nouvelle Estimation (Toiture Prestige)" />
                             <input type="hidden" name="_captcha" value="false" />
                             {/* Template Table pour un email joli et clair */}
                             <input type="hidden" name="_template" value="table" />
@@ -178,7 +165,7 @@ const Hero: React.FC<HeroProps> = ({ customTitle, customSubtitle, customCity, is
                             <div>
                                 <label className="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Code Postal</label>
                                 <div className="relative">
-                                    <input type="text" name="Code_Postal" defaultValue={customCity ? "" : "78000"} placeholder="78000" required className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-all text-sm font-medium" />
+                                    <input type="text" name="Code_Postal" placeholder="78000" required className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-all text-sm font-medium" />
                                     <MapPin className="absolute left-3 top-3.5 w-4 h-4 text-gray-400" />
                                 </div>
                             </div>
