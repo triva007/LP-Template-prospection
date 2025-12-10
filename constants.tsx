@@ -8,12 +8,12 @@ export const PHONE_NUMBER = "01 23 45 67 89";
 export const CONTACT_EMAIL = "aaron@triva-media.com";
 
 export const NAV_LINKS: NavItem[] = [
-  { label: "Accueil", href: "#home" },
-  { label: "Entreprise", href: "#about" },
-  { label: "Expertise", href: "#services" },
-  { label: "Réalisations", href: "#projects" },
-  { label: "Avis", href: "#reviews" },
-  { label: "Contact", href: "#contact" },
+  { label: "Accueil", href: "/" },
+  { label: "Entreprise", href: "/#about" },
+  { label: "Expertise", href: "/#services" },
+  { label: "Réalisations", href: "/#projects" },
+  { label: "Avis", href: "/#reviews" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 // Images fournies
@@ -156,4 +156,70 @@ export const CITIES = [
   "Versailles", "Saint-Germain-en-Laye", "Boulogne-Billancourt", 
   "Rueil-Malmaison", "Saint-Cloud", "Neuilly-sur-Seine", 
   "Antony", "Levallois-Perret", "Meudon", "Issy-les-Moulineaux"
+];
+
+// --- DONNÉES SEO POUR LA STRATÉGIE DE DOMINATION LOCALE ---
+
+export interface SEOService {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  heroTitle: string;
+  description: string;
+  features: string[];
+}
+
+export interface SEOCity {
+  slug: string;
+  name: string;
+  zip: string;
+  dept: string;
+}
+
+export const SEO_SERVICES_DATA: SEOService[] = [
+  {
+    slug: "renovation-toiture",
+    title: "Rénovation de Toiture",
+    shortTitle: "Rénovation",
+    heroTitle: "Expert Rénovation Toiture",
+    description: "Spécialiste de la réfection complète ou partielle de toiture. Remplacement de tuiles cassées, réparation de faîtage et étanchéité.",
+    features: ["Remplacement de tuiles", "Réfection faîtage", "Étanchéité cheminée", "Pose de bâche urgence"]
+  },
+  {
+    slug: "nettoyage-demoussage",
+    title: "Nettoyage & Démoussage",
+    shortTitle: "Nettoyage",
+    heroTitle: "Nettoyage & Démoussage",
+    description: "Traitement curatif et préventif contre les mousses, lichens et champignons. Application d'hydrofuge pour protéger vos tuiles durablement.",
+    features: ["Nettoyage haute pression", "Traitement anti-mousse", "Hydrofuge incolore", "Nettoyage gouttières"]
+  },
+  {
+    slug: "isolation-combles",
+    title: "Isolation des Combles",
+    shortTitle: "Isolation",
+    heroTitle: "Isolation RGE & Combles",
+    description: "Améliorez le confort thermique de votre habitat et réduisez vos factures. Isolation soufflée ou par rouleaux, certifiée RGE.",
+    features: ["Ouate de cellulose", "Laine de roche", "Isolation rampants", "Aides de l'état (RGE)"]
+  },
+  {
+    slug: "zinguerie-gouttieres",
+    title: "Travaux de Zinguerie",
+    shortTitle: "Zinguerie",
+    heroTitle: "Zinguerie & Gouttières",
+    description: "Installation et réparation de gouttières Zinc/PVC, descentes d'eau pluviale et abergements de cheminée.",
+    features: ["Pose de gouttières", "Soudure Zinc", "Habillage de rive", "Étanchéité solin"]
+  }
+];
+
+export const SEO_CITIES_DATA: SEOCity[] = [
+  { slug: "versailles", name: "Versailles", zip: "78000", dept: "Yvelines" },
+  { slug: "saint-cloud", name: "Saint-Cloud", zip: "92210", dept: "Hauts-de-Seine" },
+  { slug: "boulogne-billancourt", name: "Boulogne-Billancourt", zip: "92100", dept: "Hauts-de-Seine" },
+  { slug: "saint-germain-en-laye", name: "Saint-Germain-en-Laye", zip: "78100", dept: "Yvelines" },
+  { slug: "rueil-malmaison", name: "Rueil-Malmaison", zip: "92500", dept: "Hauts-de-Seine" },
+  { slug: "neuilly-sur-seine", name: "Neuilly-sur-Seine", zip: "92200", dept: "Hauts-de-Seine" },
+  { slug: "meudon", name: "Meudon", zip: "92190", dept: "Hauts-de-Seine" },
+  { slug: "antony", name: "Antony", zip: "92160", dept: "Hauts-de-Seine" },
+  { slug: "levallois-perret", name: "Levallois-Perret", zip: "92300", dept: "Hauts-de-Seine" },
+  { slug: "issy-les-moulineaux", name: "Issy-les-Moulineaux", zip: "92130", dept: "Hauts-de-Seine" }
 ];
