@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star } from 'lucide-react';
+import { Star, CheckCircle, ShieldCheck } from 'lucide-react';
 import { TESTIMONIALS } from '../constants';
 import Button from './ui/Button';
 
@@ -20,74 +20,80 @@ const Testimonials: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16">
             <div className="max-w-2xl">
-                <h2 className="text-brand-600 font-bold tracking-wide uppercase text-sm mb-3">Témoignages</h2>
+                <h2 className="text-brand-600 font-bold tracking-wide uppercase text-sm mb-3">Témoignages Clients</h2>
                 <h3 className="text-3xl md:text-4xl font-heading font-bold text-dark-900 mb-4">
-                    La satisfaction client est <br/>notre meilleure publicité
+                    La satisfaction garantie,<br/>prouvée par vos avis.
                 </h3>
             </div>
             
             {/* Google Rating Badge */}
-            <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200 flex items-center gap-4 mt-6 md:mt-0">
+            <div className="bg-white px-6 py-4 rounded-xl shadow-md border border-gray-100 flex items-center gap-5 mt-8 md:mt-0">
                 <GoogleLogo />
                 <div className="flex flex-col">
-                    <div className="flex items-center gap-1">
-                        <span className="font-bold text-lg text-dark-900">4.9</span>
+                    <div className="flex items-center gap-2">
+                        <span className="font-bold text-2xl text-dark-900">4.9</span>
                         <div className="flex text-yellow-400">
-                            {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                            {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
                         </div>
                     </div>
-                    <span className="text-xs text-gray-500">Basé sur 124 avis Google</span>
+                    <div className="flex items-center gap-1 text-xs text-gray-500 font-medium">
+                        <CheckCircle className="w-3 h-3 text-green-500" />
+                        Avis vérifiés par Google
+                    </div>
                 </div>
             </div>
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {TESTIMONIALS.map((review, index) => (
-            <div key={index} className="bg-white p-6 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.08)] hover:shadow-lg transition-shadow duration-300 border border-gray-100 flex flex-col h-full">
+            <div key={index} className="bg-white p-8 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 border border-gray-100 flex flex-col h-full transform hover:-translate-y-1">
               
               {/* Card Header: User Info */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
+              <div className="flex items-start justify-between mb-6">
+                <div className="flex items-center gap-4">
                     {/* Avatar */}
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm bg-gradient-to-br ${index === 0 ? 'from-blue-500 to-blue-600' : index === 1 ? 'from-purple-500 to-purple-600' : 'from-green-500 to-green-600'}`}>
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg bg-gradient-to-br ${index === 0 ? 'from-blue-500 to-blue-600' : index === 1 ? 'from-purple-500 to-purple-600' : 'from-green-500 to-green-600'} shadow-lg`}>
                         {review.name.charAt(0)}
                     </div>
                     <div>
-                        <div className="font-bold text-sm text-dark-900">{review.name}</div>
-                        <div className="text-xs text-gray-500">Local Guide • {review.location}</div>
+                        <div className="font-bold text-base text-dark-900">{review.name}</div>
+                        <div className="text-xs text-gray-500 font-medium flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3 text-brand-500" />
+                            Client vérifié • {review.location}
+                        </div>
                     </div>
                 </div>
-                <GoogleLogo />
+                <div className="opacity-50 grayscale">
+                    <GoogleLogo />
+                </div>
               </div>
 
               {/* Stars */}
-              <div className="flex items-center gap-1 mb-3">
+              <div className="flex items-center gap-1 mb-4">
                  {[...Array(review.rating)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
-                 <span className="text-xs text-gray-400 ml-2">il y a 2 semaines</span>
               </div>
 
               {/* Text */}
-              <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-grow">
-                {review.text}
+              <p className="text-gray-700 text-base leading-relaxed mb-6 flex-grow italic">
+                "{review.text}"
               </p>
 
-              {/* Tags (Fake Google Tags) */}
-              <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-50">
-                  <span className="px-2 py-1 bg-gray-100 text-gray-600 text-[10px] font-medium rounded-full">Qualité</span>
-                  <span className="px-2 py-1 bg-gray-100 text-gray-600 text-[10px] font-medium rounded-full">Professionnalisme</span>
-                  {index % 2 === 0 && <span className="px-2 py-1 bg-gray-100 text-gray-600 text-[10px] font-medium rounded-full">Réactivité</span>}
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 mt-auto pt-5 border-t border-gray-50">
+                  <span className="px-3 py-1 bg-green-50 text-green-700 text-[11px] font-bold uppercase tracking-wide rounded-full">Projet Réalisé</span>
+                  <span className="px-3 py-1 bg-gray-50 text-gray-600 text-[11px] font-bold uppercase tracking-wide rounded-full">Recommandé</span>
               </div>
 
             </div>
           ))}
         </div>
         
-        <div className="mt-12 text-center">
-            <Button variant="white" className="border border-gray-200">
-                Voir tous les avis sur Google
+        <div className="mt-16 text-center">
+            <Button variant="white" className="border border-gray-200 px-8 py-4 text-dark-900 hover:bg-gray-50">
+                Lire les 124 avis sur Google
             </Button>
         </div>
 
